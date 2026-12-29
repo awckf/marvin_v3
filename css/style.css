@@ -444,16 +444,16 @@ p { margin: 0 0 1em; }
 .pack-card h3 .pack-name-accent { color: var(--color-accent); font-weight: 800; }
 /* Gamme : À la séance bronze (trait fin, sans reflet ni halo) → Essentiel argent → Premium or / couleur d'accent */
 .pack-card-neutre {
-  --color-accent: #C48F68;
-  --color-border: rgba(196, 143, 104, .3);
-  border-color: #A5744F;
+  --color-accent: #D9924F;
+  --color-border: rgba(217, 146, 79, .3);
+  border-color: #C17F3F;
 }
 .pack-card-neutre .pack-duration {
   background: transparent;
   color: var(--color-accent);
-  box-shadow: inset 0 0 0 1px rgba(196, 143, 104, .55);
+  box-shadow: inset 0 0 0 1px rgba(217, 146, 79, .55);
 }
-.pack-card-neutre .btn-outline { border-color: #A5744F; }
+.pack-card-neutre .btn-outline { border-color: #C17F3F; }
 .pack-card-neutre .btn-outline:hover { border-color: var(--color-accent); }
 /* Essentiel en gris anthracite métallisé (pastilles, prix, nom) : se distingue du bronze d'« À la séance » ; le Premium est en or / couleur d'accent */
 .pack-card-silver {
