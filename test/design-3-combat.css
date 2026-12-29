@@ -100,6 +100,7 @@
   .page-hero-text h1 { grid-column: 1 / -1; }
   .page-hero .hero-sub { margin: 24px 0 0; }
   .page-hero .actions { margin: 24px 0 0; }
+  .hero-avis { grid-column: 2; }
 
   .cards-grid:has(.card-image) { grid-template-columns: 1fr; gap: 28px; }
   .cards-grid:has(.card-image) .card { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
