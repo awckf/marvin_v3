@@ -78,7 +78,7 @@
   .cards-grid:not(:has(.card-image)) .card-body { grid-template-columns: 1fr 1.4fr; align-items: baseline; }
 }
 @media (min-width: 941px) {
-  .primary-nav > a.nav-pro { padding: 12px 14px; background: var(--color-bg-raised); box-shadow: inset 0 -3px var(--color-accent); }
+  .primary-nav > a.nav-pro { color: var(--color-accent); } /* menu : comme Combat */
   .page-hero-inner { min-height: min(760px, calc(100vh - 76px)); align-items: center; padding-top: 60px; padding-bottom: 60px; }
   .page-hero-text { margin: 0; max-width: 760px; }
   .hero-photo { position: absolute; inset: 0 0 0 46%; margin: 0; }
@@ -99,7 +99,8 @@
 .about-text h2, .contact-intro h2, .split h2, .proof h2, #qualifications h2 { font-size: clamp(1.65rem, 3.1vw, 2.5rem); }
 .legal-content h2 { font-size: 1.3rem; }
 .section h3, .publics li, .rates strong { font-style: italic; font-weight: 800; }
-.btn, .primary-nav .nav-cta { font-style: italic; font-weight: 800; }
+.btn { font-style: italic; }
+.btn, .primary-nav .nav-cta { font-weight: 800; }
 
 /* Tags À propos : ceux de Cardio, avec la barre verte du design 1, penchée elle aussi */
 .badges { gap: 10px 12px; }
@@ -108,9 +109,16 @@
 
 /* Angles coupés de Combat */
 .btn, .primary-nav .nav-cta { border-radius: 0; clip-path: var(--coupe-s); }
+.sub-menu { border-radius: 0; }
 .btn:focus-visible, .primary-nav .nav-cta:focus-visible { outline: 2px solid var(--color-bg); outline-offset: -5px; }
+/* Au survol, le contour suit aussi les deux coins coupés (la coupe efface la bordure à ces endroits) */
+.btn, .primary-nav .nav-cta { position: relative; }
+:is(.btn, .primary-nav .nav-cta):hover::after {
+  content: ""; position: absolute; inset: -1px; pointer-events: none;
+  background: linear-gradient(135deg, currentColor 8.8px, transparent 9.3px) 0 0 / 14px 14px no-repeat,
+    linear-gradient(315deg, currentColor 8.8px, transparent 9.3px) 100% 100% / 14px 14px no-repeat;
+}
 .btn-outline:not(.pack-card .btn), .btn-whatsapp { background: #2C3626; border-color: #2C3626; }
-.pack-card-neutre .btn-outline:not(:hover) { background: linear-gradient(180deg, #AD6B2E 0%, #87501F 100%); border-color: transparent; background-origin: border-box; }
 .btn-outline:focus-visible, .btn-whatsapp:focus-visible { outline-color: var(--color-accent); }
 .card-image, .about-media img, .split > img, .group-card { border-radius: 0; clip-path: var(--coupe); }
 

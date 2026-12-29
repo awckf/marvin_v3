@@ -420,77 +420,31 @@ p { margin: 0 0 1em; }
   flex-direction: column;
   text-align: center;
 }
-/* Chaque offre a sa couleur, du contour au bouton : À la séance bronze mat, Essentiel alu, Premium or.
-   Le Premium suit --color-accent de la grille : les fêtes n'ont que cette couleur à changer. */
+/* Les trois offres : même recette métal (contour, nom, prix, pastille, bouton clair à texte noir), seule la teinte change.
+   À la séance bronze, Essentiel argent, Premium or. Le Premium suit --color-accent de la grille : les fêtes n'ont que
+   cette couleur à changer. Gamme croissante : pas de halo, halo léger, halo doré. */
 .pack-grid { --color-accent: #DDB95E; --color-border: rgba(221, 185, 94, .3); }
-.pack-card-highlight {
+.pack-card {
   --clair: color-mix(in srgb, var(--color-accent) 45%, #fff);
   --fonce: color-mix(in srgb, var(--color-accent) 72%, #000);
   border: 2px solid; border-color: var(--clair) var(--color-accent) var(--fonce); padding: 27px;
-  box-shadow: 0 0 30px color-mix(in srgb, var(--color-accent) 16%, transparent);
 }
-.pack-card-highlight .pack-name-accent,
-.pack-card-highlight .pack-price strong.reduced:not(.fete-prix-promo) {
+.pack-card-neutre { --color-accent: #D29A62; --color-border: rgba(210, 154, 98, .3); }
+.pack-card-silver { --color-accent: #B9BEC4; --color-border: rgba(185, 190, 196, .3); box-shadow: 0 0 26px rgba(185, 190, 196, .1); }
+.pack-card-highlight { box-shadow: 0 0 30px color-mix(in srgb, var(--color-accent) 16%, transparent); }
+.pack-card h3 { font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.5rem); margin-bottom: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.pack-card h3 .pack-name-accent { color: var(--color-accent); font-weight: 800; }
+.pack-card .pack-name-accent,
+.pack-card .pack-price strong.reduced:not(.fete-prix-promo) {
   background: linear-gradient(180deg, var(--clair) 0%, var(--color-accent) 50%, var(--fonce) 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.pack-card-highlight .pack-duration,
-.pack-card-highlight .btn-accent {
+.pack-card .pack-duration,
+.pack-card .btn:not(:hover) {
   background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 70%, #fff) 0%, var(--color-accent) 60%, color-mix(in srgb, var(--color-accent) 86%, #000) 100%);
+  color: var(--color-bg);
 }
-.pack-card-highlight .btn-accent { border-color: transparent; background-origin: border-box; }
-.pack-card-highlight .btn-accent:hover { background: var(--color-bg-raised); border-color: var(--color-accent); }
-.pack-card h3 { font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.5rem); margin-bottom: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-.pack-card h3 .pack-name-accent { color: var(--color-accent); font-weight: 800; }
-/* Gamme : À la séance bronze (trait fin, sans reflet ni halo) → Essentiel argent → Premium or / couleur d'accent */
-.pack-card-neutre {
-  --color-accent: #D9924F;
-  --color-border: rgba(217, 146, 79, .3);
-  border-color: #C17F3F;
-}
-.pack-card-neutre .pack-duration {
-  background: transparent;
-  color: var(--color-accent);
-  box-shadow: inset 0 0 0 1px rgba(217, 146, 79, .55);
-}
-.pack-card-neutre .btn-outline { border-color: #C17F3F; }
-.pack-card-neutre .btn-outline:hover { border-color: var(--color-accent); }
-/* Essentiel en gris anthracite métallisé (pastilles, prix, nom) : se distingue du bronze d'« À la séance » ; le Premium est en or / couleur d'accent */
-.pack-card-silver {
-  --color-accent: #A2A8AF;
-  --color-border: rgba(162, 168, 175, .5);
-  border: 2px solid;
-  border-color: #E6E9EC #A9AFB6 #7A8189;
-  padding: 27px;
-  box-shadow: 0 0 26px rgba(162, 168, 175, .12);
-}
-.pack-card-silver h3 .pack-name-accent {
-  background: linear-gradient(180deg, #F0F2F4 0%, #AEB4BB 45%, #6A7179 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: #A2A8AF;
-}
-.pack-card-silver .pack-price strong.reduced {
-  background: linear-gradient(180deg, #F6F7F8 0%, #B5BBC2 40%, #6F767E 100%);
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent; color: #A2A8AF;
-  filter: drop-shadow(0 0 10px rgba(162, 168, 175, .26));
-}
-.pack-card-silver .pack-duration {
-  background: linear-gradient(180deg, #737A83 0%, #4E545B 100%);
-  color: #F4F5F6;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .12);
-}
-.pack-card-silver .pack-price strong:not(.reduced),
-.pack-card-silver p strong { color: #BCC1C7; }
-/* bouton de l'Essentiel plein, en gris métallisé comme sa pastille (À la séance : contour ; Premium : or plein) */
-.pack-card-silver .btn-outline {
-  background: linear-gradient(180deg, #8A9199 0%, #5C636B 100%);
-  border-color: rgba(255, 255, 255, .14);
-  color: #FFFFFF;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
-}
-/* survol : même règle que tous les boutons (fond sombre, texte et halo gris argent) */
-.pack-card-silver .btn-outline:hover { background: var(--color-bg-raised); color: #C9CDD2; border-color: rgba(162, 168, 175, .7); box-shadow: 0 0 22px rgba(162, 168, 175, .35); }
+.pack-card .btn:not(:hover) { border-color: transparent; background-origin: border-box; }
 .pack-duration {
   display: inline-block;
   background: var(--color-accent);
