@@ -489,7 +489,7 @@
         prix.classList.add('fete-prix-promo');
         // pas de texte « offre » : la réduction se lit par la couleur et le petit dessin du thème
         if (o.ico && SVG[o.ico]) prix.insertAdjacentHTML('beforeend', '<span class="fete-prix-ico" aria-hidden="true">' + SVG[o.ico] + '</span>');
-        var note = cartes[i].querySelector('.pack-caption .dim');
+        var note = cartes[i].querySelector('.tarif-plein');
         if (note && o.plein) note.textContent = note.textContent.replace(/tarif plein (\d+€)/, 'tarif plein ' + o.plein + ' au lieu de $1');
         // étiquette propre à l'offre (ex. « Bonnes résolutions »), distincte du badge « Idée cadeau »
         if (o.tag) etiquettes(cartes[i]).insertAdjacentHTML('beforeend',

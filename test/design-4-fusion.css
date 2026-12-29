@@ -6,7 +6,6 @@
   --coupe: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
   --coupe-s: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
   --pouls: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none' fill='none' stroke='%23C0FF72' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 50H210l14-10 14 10h22l10 12 18-58 20 72 12-26h30l16-12 16 12H610l14-10 14 10h22l10 12 18-58 20 72 12-26h30l16-12 16 12H1010l14-10 14 10h22l10 12 18-58 20 72 12-26h80'/%3E%3C/svg%3E");
-  --battement: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20' fill='none' stroke='%23C0FF72' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M0 12h12l3 3 5-14 6 18 4-7h14'/%3E%3C/svg%3E");
 }
 .page-hero .hero-title, .section h2 {
   text-transform: uppercase; font-weight: 800; letter-spacing: -.01em; line-height: 1.06; text-wrap: balance;
@@ -81,6 +80,7 @@
   .primary-nav > a.nav-pro { color: var(--color-accent); } /* menu : comme Combat */
   .page-hero-inner { min-height: min(760px, calc(100vh - 76px)); align-items: center; padding-top: 60px; padding-bottom: 60px; }
   .page-hero-text { margin: 0; max-width: 760px; }
+  .page-hero .hero-title { max-width: 10.8em; } /* le titre s'arrête avant Marvin */
   .hero-photo { position: absolute; inset: 0 0 0 46%; margin: 0; }
   .hero-photo picture, .hero-photo img { height: 100%; }
   .hero-photo img {
@@ -90,26 +90,29 @@
 }
 
 /* ---------- Éléments Cardio ---------- */
-.eyebrow::before { content: ""; display: inline-block; width: 44px; height: 20px; margin-right: 10px; vertical-align: -5px; background: var(--battement) center / contain no-repeat; }
-.section-light .eyebrow::before { filter: brightness(.35); }
+/* Le cardiogramme reste au haut de page et sur les étapes ; ici, la barre penchée des tags */
+.eyebrow::before { content: ""; display: inline-block; width: 4px; height: 15px; margin-right: 12px; vertical-align: -2px; background: currentColor; transform: skewX(-8deg); }
 /* Typographie de Cardio */
 .page-hero .hero-title, .section h2 { font-style: italic; font-weight: 900; letter-spacing: -.02em; }
-.page-hero .hero-title { font-size: clamp(2.2rem, 5.8vw, 4.7rem); }
-.section h2 { font-size: clamp(1.75rem, 4.1vw, 3.1rem); }
-.about-text h2, .contact-intro h2, .split h2, .proof h2, #qualifications h2 { font-size: clamp(1.65rem, 3.1vw, 2.5rem); }
+.page-hero .hero-title { font-size: clamp(2rem, 4.7vw, 3.8rem); }
+.page-hero .hero-script { font-size: clamp(2.1rem, 4.2vw, 3.2rem); }
+.section h2 { font-size: clamp(1.55rem, 3.3vw, 2.5rem); }
+.about-text h2, .contact-intro h2, .split h2, .proof h2, #qualifications h2 { font-size: clamp(1.5rem, 2.7vw, 2.15rem); }
 .legal-content h2 { font-size: 1.3rem; }
 .section h3, .publics li, .rates strong { font-style: italic; font-weight: 800; }
-.btn { font-style: italic; }
 .btn, .primary-nav .nav-cta { font-weight: 800; }
 
 /* Tags À propos : ceux de Cardio, avec la barre verte du design 1, penchée elle aussi */
 .badges { gap: 10px 12px; }
-.badges li { background: var(--color-bg-raised); border-width: 0 0 0 4px; border-radius: 0 3px 3px 0; padding: 7px 12px; font-size: .84rem; font-style: italic; transform: skewX(-8deg); }
+.badges li { background: var(--color-bg-raised); border-width: 0 0 0 4px; padding: 7px 12px; font-size: .84rem; font-style: italic; transform: skewX(-8deg); }
 @media (min-width: 941px) and (max-width: 1040px) { .badges { gap: 10px 8px; } .about-text .badges li { padding: 7px 8px; font-size: .77rem; } }
 
 /* Angles coupés de Combat */
 .btn, .primary-nav .nav-cta { border-radius: 0; clip-path: var(--coupe-s); }
-.sub-menu { border-radius: 0; }
+/* Une seule règle de forme : coins coupés pour les boutons, les photos et les blocs forts, angles droits partout ailleurs */
+.sub-menu, .testimonial-card, .rating-badge, .contact-form, .badges li, .publics li,
+#tarifs :is(.pack-card, .price-card, .hexacoop-banner, .pack-duration, .table-tag) { border-radius: 0; }
+.form-row input, .form-row select, .form-row textarea { border-radius: 0 !important; }
 .btn:focus-visible, .primary-nav .nav-cta:focus-visible { outline: 2px solid var(--color-bg); outline-offset: -5px; }
 /* Couleur fixe et non currentColor : le texte change en fondu, les coins sembleraient manquer un instant.
    Au survol, le contour suit aussi les deux coins coupés (la coupe efface la bordure à ces endroits) */
@@ -157,8 +160,8 @@
 /* ---------- Page pros : haut de page repris de Cardio ---------- */
 .page-hero:has(+ .section-publics) .page-hero-inner { padding-bottom: 96px; }
 .page-hero:has(+ .section-publics) .page-hero-text { margin-top: 4px; }
-.page-hero:has(+ .section-publics) .hero-title { font-size: clamp(2.2rem, 5.6vw, 4.5rem); }
-.page-hero:has(+ .section-publics) .hero-script { font-size: clamp(2rem, 5vw, 3.2rem); }
+.page-hero:has(+ .section-publics) .hero-title { font-size: clamp(2rem, 4.5vw, 3.6rem); }
+.page-hero:has(+ .section-publics) .hero-script { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
 .page-hero:has(+ .section-publics) .hero-photo::after { content: none; }
 .page-hero:has(+ .section-publics) .hero-photo img { height: 380px; -webkit-mask-image: none; mask-image: none; clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
 .page-hero:has(+ .section-publics)::after { bottom: 16px; height: 56px; }
@@ -167,13 +170,13 @@
 .section-publics + .section-alt + .section { background: var(--color-bg-alt); }
 .section-publics .section-head { margin-bottom: 18px; }
 .publics { grid-template-columns: 1fr; justify-content: stretch; gap: 12px; }
-.publics li { padding: 20px 24px; background: var(--color-bg-raised); border-radius: 3px; font-size: 1.2rem; text-transform: none; letter-spacing: 0; transform: skewX(-8deg); }
-@media (min-width: 641px) { .publics { grid-template-columns: 1fr 1fr; } }
+.publics li { padding: 20px 24px; background: var(--color-bg-raised); font-size: 1.2rem; text-transform: none; letter-spacing: 0; transform: skewX(-8deg); }
+@media (min-width: 941px) { .publics { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 641px) and (max-width: 940px) { .page-hero:has(+ .section-publics) .hero-photo img { height: 460px; } }
 @media (min-width: 941px) {
-  .publics { grid-template-columns: repeat(4, 1fr); }
   .page-hero:has(+ .section-publics) .page-hero-inner { min-height: min(740px, calc(100vh - 76px)); padding-top: 48px; padding-bottom: 116px; }
   .page-hero:has(+ .section-publics) .page-hero-text { margin: 0; max-width: 620px; }
+  .page-hero:has(+ .section-publics) .hero-sub { max-width: min(30em, 42vw); }
   .page-hero:has(+ .section-publics) .hero-photo { inset: 0 0 0 48%; }
   .page-hero:has(+ .section-publics) .hero-photo::before { content: ""; position: absolute; inset: 0; background: var(--color-accent); clip-path: polygon(calc(24% - 16px) 0, calc(24% - 8px) 0, 8px 100%, 0 100%); transform: translateX(-10px); }
   .page-hero:has(+ .section-publics) .hero-photo img { height: 100%; clip-path: polygon(24% 0, 100% 0, 100% 100%, 12px 100%); }
@@ -181,8 +184,7 @@
 }
 
 /* ---------- Tarifs et séances en groupe : version Combat (titres de section penchés conservés) ---------- */
-#tarifs :is(.pack-card, .price-card, .hexacoop-banner, .pack-duration, .table-tag) { border-radius: 0; }
-:is(#tarifs, #groupe) :is(h3, .btn), #tarifs-pro .rates strong { font-style: normal; }
+:is(#tarifs, #groupe) h3, #tarifs-pro .rates strong { font-style: normal; }
 #groupe .group-card { max-width: none; background: #050604; }
 #tarifs-pro { background: var(--color-bg); }
 #tarifs-pro .rates { gap: 12px; border: 0; }
@@ -195,5 +197,5 @@
   :is(#groupe, #tarifs-pro) .container { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.5fr); column-gap: 64px; align-items: start; }
   :is(#groupe, #tarifs-pro) .section-head { grid-row: 1 / span 9; position: sticky; top: 170px; margin: 0; }
   :is(#groupe, #tarifs-pro) .section-head ~ * { grid-column: 2; }
-  :is(#groupe, #tarifs-pro) h2 { font-size: clamp(1.7rem, 2.9vw, 2.4rem); }
+  :is(#groupe, #tarifs-pro) h2 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); }
 }

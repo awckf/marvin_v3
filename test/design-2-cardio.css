@@ -90,7 +90,7 @@
 @media (min-width: 641px) and (max-width: 940px) { .hero-photo img { height: 460px; } }
 @media (min-width: 941px) {
   .primary-nav > a.nav-pro { color: var(--color-accent); }
-  .publics { grid-template-columns: repeat(4, 1fr); }
+  .publics { grid-template-columns: repeat(3, 1fr); }
   .page-hero-inner { min-height: min(740px, calc(100vh - 76px)); align-items: center; padding-top: 48px; padding-bottom: 116px; }
   .page-hero-text { margin: 0; max-width: 620px; }
   .hero-photo { position: absolute; inset: 0 0 0 48%; margin: 0; }
