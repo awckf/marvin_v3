@@ -1,0 +1,20 @@
+/* SITE TEST uniquement : barre en haut de page */
+.barre-test {
+  position: fixed; inset: 0 0 auto; z-index: 400; height: 52px; padding: 0 12px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: #fff; color: #0D0F0A; font: 700 .85rem/1.1 var(--font-base);
+}
+.barre-test span { margin-right: 8px; color: #50564b; }
+.barre-test button { min-height: 38px; padding: 6px 14px; font: inherit; color: #0D0F0A; background: #fff; border: 1px solid #6b7264; border-radius: 8px; cursor: pointer; }
+.barre-test button[aria-pressed="true"] { background: #0D0F0A; color: #C0FF72; border-color: #0D0F0A; }
+.barre-test button:focus-visible { outline-color: #2E4D1F; }
+.avec-barre-test body { padding-top: 52px; }
+.avec-barre-test .site-header { top: 52px; }
+.avec-barre-test.fete-bar-on .fete-bar { top: 52px; }
+.avec-barre-test.fete-bar-on .site-header { top: calc(52px + var(--fete-h, 0px) - 1px); }
+.avec-barre-test { scroll-padding-top: calc(52px + var(--fete-h, 0px)); }
+@media (max-width: 640px) {
+  .barre-test { gap: 5px; padding: 0 6px; font-size: .74rem; }
+  .barre-test span { display: none; }
+  .barre-test button { flex: 1; min-height: 42px; padding: 4px; }
+}

@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Design 1 « Proche V2 » : même composition que le design 2, photos en couleurs d'origine,
+   angles à peine adoucis, vert réservé aux boutons, aux chiffres et aux filets.
+   ========================================================================== */
+.page-hero .hero-title, .section h2 {
+  text-transform: uppercase; font-weight: 800; letter-spacing: -.01em; line-height: 1.06; text-wrap: balance;
+}
+.section h2 { font-size: clamp(1.8rem, 4.4vw, 3.4rem); line-height: 1.02; }
+#qualifications h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+#qualifications h3 { font-size: 1.2rem; }
+.legal-content h2 { font-size: 1.3rem; }
+.page-hero .hero-title { font-size: clamp(2.3rem, 6.2vw, 5rem); line-height: 1.02; overflow-wrap: break-word; }
+.page-hero .hero-script { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+.page-hero .hero-sub { font-size: 1.15rem; max-width: 30em; margin: 22px 0 28px; color: #D3DACD; }
+.btn, .primary-nav .nav-cta, .card, .contact-form, .group-card, .pack-card, .price-card, .hexacoop-banner,
+.about-media img, .testimonial-card, .pack-duration, .table-tag, .sub-menu, .split > img { border-radius: 6px; }
+.form-row input, .form-row select, .form-row textarea { border-radius: 6px !important; }
+.card-image { border-radius: 6px; }
+
+.about-text h2 { font-size: clamp(1.8rem, 3.6vw, 2.9rem); }
+.about-media img { width: 100%; box-shadow: none; }
+.about-text strong { color: var(--color-text); }
+
+.card { border-radius: 0; background: none; border-width: 1px 0 0; border-color: var(--color-field); box-shadow: none; }
+.card-body { padding: 24px 0 28px; }
+.card-body h3 { font-size: 1.45rem; }
+.cards-grid:not(:has(.card-image)) { grid-template-columns: 1fr; gap: 0; }
+.cards-grid:not(:has(.card-image)) .card-body { display: grid; gap: 8px; padding: 26px 0; }
+.cards-grid:not(:has(.card-image)) .card-body > * { margin: 0; max-width: 36em; }
+.steps { gap: 36px; }
+.steps h3 { font-size: 1.4rem; }
+/* pendant une fête, le cadre reste : il porte le ruban */
+.contact-intro h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.contact-grid--devis .contact-form:not(.fete-form) { background: none; border: 0; padding: 0; box-shadow: none; }
+.badges { gap: 14px 12px; }
+.badges li { background: none; border-width: 0 0 0 3px; border-radius: 0; padding: 4px 0 4px 10px; font-size: .9rem; }
+/* CQP Moniteur et Jeet Kune Do restent côte à côte, sauf sur téléphone */
+.about-text .badges { max-width: 600px; }
+@media (min-width: 941px) and (max-width: 1010px) { .about-text .badges li { font-size: .82rem; } }
+
+.page-hero-inner { display: grid; padding-bottom: 56px; }
+.page-hero-text { position: relative; z-index: 2; margin-top: -90px; }
+.hero-photo { order: -1; margin-inline: -24px; }
+.hero-photo img { height: 400px; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.hero-photo picture { display: block; }
+
+.section-publics, .section-tarifs-pro { background: var(--color-bg-raised); }
+.section-publics { padding: 52px 0; }
+.section-publics .section-head { margin: 0; }
+.section-publics h2 { display: none; }
+.publics { gap: 2px 80px; }
+.publics li { font-weight: 800; text-transform: uppercase; font-size: clamp(1.6rem, 3.6vw, 2.6rem); line-height: 1.2; letter-spacing: -.01em; }
+.steps li::before {
+  content: counter(etape); display: block; margin-bottom: 14px;
+  padding-top: 18px; border-top: 1px solid var(--color-field);
+  font-size: 3.2rem; font-weight: 800; line-height: 1; color: var(--color-accent);
+}
+.rates { grid-template-columns: 1fr; border-top: 1px solid var(--color-field); }
+.rates div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--color-field); }
+.rates span { flex: 1 1 100%; font-weight: 700; font-size: 1.15rem; }
+.rates strong { font-size: clamp(2.6rem, 5vw, 3.8rem); color: var(--color-accent); }
+.rates small { font-size: 1rem; font-weight: 600; }
+.proof:not(.proof--duo) .testimonial-card { background: none; border: 0; box-shadow: none; padding: 0; }
+.proof:not(.proof--duo) .testimonial-card::before { content: none; }
+.proof:not(.proof--duo) .testimonial-quote { font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.45; font-weight: 600; }
+.proof:not(.proof--duo) h2 { font-size: 1.7rem; }
+.proof-list li { border-top: 1px solid #9aa394; }
+
+@media (min-width: 641px) {
+  .publics { grid-template-columns: auto auto; justify-content: start; }
+  .rates span { flex: 1 1 0; }
+  .cards-grid:not(:has(.card-image)) .card-body { grid-template-columns: 1fr 1.4fr; align-items: baseline; }
+}
+@media (min-width: 941px) {
+  .primary-nav > a.nav-pro { padding: 12px 14px; background: var(--color-bg-raised); box-shadow: inset 0 -3px var(--color-accent); }
+  .page-hero-inner { min-height: min(760px, calc(100vh - 76px)); align-items: center; padding-top: 60px; padding-bottom: 60px; }
+  .page-hero-text { margin: 0; max-width: 760px; }
+  .hero-photo { position: absolute; inset: 0 0 0 46%; margin: 0; }
+  .hero-photo picture, .hero-photo img { height: 100%; }
+  .hero-photo img {
+    clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 48%); mask-image: linear-gradient(90deg, transparent 4%, #000 48%);
+  }
+}
