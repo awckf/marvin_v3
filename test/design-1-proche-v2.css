@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Design 1 « Proche V2 » : même composition que le design 2, photos en couleurs d'origine,
-   angles à peine adoucis, vert réservé aux boutons, aux chiffres et aux filets.
+   Design 1 « Proche V2 » : photos en couleurs d'origine, angles à peine adoucis,
+   vert réservé aux boutons, aux chiffres et aux filets.
    ========================================================================== */
 .page-hero .hero-title, .section h2 {
   text-transform: uppercase; font-weight: 800; letter-spacing: -.01em; line-height: 1.06; text-wrap: balance;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Design 4 « Combat » : affiche de combat. Photo en format cinéma, titre géant posé dessus,
+   Design 3 « Combat » : affiche de combat. Photo en format cinéma, titre géant posé dessus,
    angles coupés, titres de section fixes à gauche pendant que le contenu défile.
    ========================================================================== */
 :root {
@@ -18,7 +18,8 @@
 /* Angles coupés */
 .btn, .primary-nav .nav-cta { border-radius: 0; clip-path: var(--coupe-s); font-weight: 800; }
 .btn:focus-visible, .primary-nav .nav-cta:focus-visible { outline: 2px solid var(--color-bg); outline-offset: -5px; }
-.btn-outline:not(.pack-card-silver .btn), .pack-card-neutre .btn-outline, .btn-whatsapp { background: #2C3626; border-color: #2C3626; }
+.btn-outline:not(.pack-card .btn), .btn-whatsapp { background: #2C3626; border-color: #2C3626; }
+.pack-card-neutre .btn-outline { background: #3A3D3B; border-color: #3A3D3B; }
 .btn-outline:focus-visible, .btn-whatsapp:focus-visible { outline-color: var(--color-accent); }
 .card, .contact-form, .group-card, .pack-card, .price-card, .hexacoop-banner, .testimonial-card, .sub-menu, .pack-duration, .table-tag { border-radius: 0; }
 .form-row input, .form-row select, .form-row textarea { border-radius: 0 !important; }

@@ -3,8 +3,8 @@
    Les formulaires sont bloqués : aucun message ne part.
    .scripts/choisir-design.sh fige un design et retire tout ceci. */
 (function () {
-  var DESIGNS = [['1', 'Proche V2', 'design-1-proche-v2.css'], ['2', 'Impact N&amp;B', 'design-2-impact-nb.css'],
-    ['3', 'Cardio', 'design-3-cardio.css'], ['4', 'Combat', 'design-4-combat.css']];
+  var DESIGNS = [['1', 'Proche V2', 'design-1-proche-v2.css'], ['2', 'Cardio', 'design-2-cardio.css'],
+    ['3', 'Combat', 'design-3-combat.css'], ['4', 'Fusion', 'design-4-fusion.css']];
   var connus = DESIGNS.map(function (d) { return d[0]; });
   var design = new URLSearchParams(location.search).get('design');
   try { if (connus.indexOf(design) < 0) design = localStorage.getItem('test-design-choisi'); } catch (e) {}

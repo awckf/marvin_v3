@@ -420,7 +420,26 @@ p { margin: 0 0 1em; }
   flex-direction: column;
   text-align: center;
 }
-.pack-card-highlight { border-color: var(--color-accent); box-shadow: 0 0 30px rgba(192,255,114,.12); }
+/* Chaque offre a sa couleur, du contour au bouton : À la séance blanc, Essentiel alu, Premium or.
+   Le Premium suit --color-accent de la grille : les fêtes n'ont que cette couleur à changer. */
+.pack-grid { --color-accent: #DDB95E; --color-border: rgba(221, 185, 94, .3); }
+.pack-card-highlight {
+  --clair: color-mix(in srgb, var(--color-accent) 45%, #fff);
+  --fonce: color-mix(in srgb, var(--color-accent) 72%, #000);
+  border: 2px solid; border-color: var(--clair) var(--color-accent) var(--fonce); padding: 27px;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--color-accent) 16%, transparent);
+}
+.pack-card-highlight .pack-name-accent,
+.pack-card-highlight .pack-price strong.reduced:not(.fete-prix-promo) {
+  background: linear-gradient(180deg, var(--clair) 0%, var(--color-accent) 50%, var(--fonce) 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.pack-card-highlight .pack-duration,
+.pack-card-highlight .btn-accent {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 70%, #fff) 0%, var(--color-accent) 60%, color-mix(in srgb, var(--color-accent) 86%, #000) 100%);
+}
+.pack-card-highlight .btn-accent { border-color: transparent; background-origin: border-box; }
+.pack-card-highlight .btn-accent:hover { background: var(--color-bg-raised); border-color: var(--color-accent); }
 .pack-card h3 { font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.5rem); margin-bottom: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .pack-card h3 .pack-name-accent { color: var(--color-accent); font-weight: 800; }
 /* Gamme : À la séance neutre → Essentiel argent → Premium or / couleur d'accent */
@@ -439,6 +458,9 @@ p { margin: 0 0 1em; }
 .pack-card-silver {
   --color-accent: #A2A8AF;
   --color-border: rgba(162, 168, 175, .5);
+  border: 2px solid;
+  border-color: #E6E9EC #A9AFB6 #7A8189;
+  padding: 27px;
   box-shadow: 0 0 26px rgba(162, 168, 175, .12);
 }
 .pack-card-silver h3 .pack-name-accent {

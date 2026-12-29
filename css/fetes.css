@@ -277,10 +277,11 @@
   background: linear-gradient(180deg, var(--th-hi) 0%, var(--th-card) 60%);
   box-shadow: 0 0 34px var(--th-glow), var(--shadow);
 }
-.fete-th .pack-duration,
+/* texte foncé sur les pastilles pleines, sinon il se confond avec leur fond */
+.fete-th .pack-card-highlight .pack-duration,
 .fete-th .price-discovery .table-tag-accent,
 .fete-th .pack-grid .check,
-.fete-th .price-discovery .btn-accent,
+.fete-th .price-discovery .btn-accent:not(:hover) { color: var(--th-ink); }
 .fete-th .xdeco-tag { color: var(--th-accent); }
 .fete-th .fete-badge-cadeau { background: var(--th-accent); color: var(--th-ink); }
 
