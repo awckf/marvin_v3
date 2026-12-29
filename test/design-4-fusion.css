@@ -110,7 +110,7 @@
 .btn, .primary-nav .nav-cta { border-radius: 0; clip-path: var(--coupe-s); }
 .btn:focus-visible, .primary-nav .nav-cta:focus-visible { outline: 2px solid var(--color-bg); outline-offset: -5px; }
 .btn-outline:not(.pack-card .btn), .btn-whatsapp { background: #2C3626; border-color: #2C3626; }
-.pack-card-neutre .btn-outline { background: #3A3D3B; border-color: #3A3D3B; }
+.pack-card-neutre .btn-outline { background: #6B4A33; border-color: #6B4A33; }
 .btn-outline:focus-visible, .btn-whatsapp:focus-visible { outline-color: var(--color-accent); }
 .card-image, .about-media img, .split > img, .group-card { border-radius: 0; clip-path: var(--coupe); }
 
