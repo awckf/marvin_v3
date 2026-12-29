@@ -421,7 +421,7 @@ p { margin: 0 0 1em; }
   text-align: center;
 }
 /* Les trois offres : même recette métal (contour, nom, prix, pastille, bouton clair à texte noir), seule la teinte change.
-   À la séance vert sauge, Essentiel argent, Premium or. Le Premium suit --color-accent de la grille : les fêtes n'ont que
+   À la séance vert du site, Essentiel argent, Premium or. Le Premium suit --color-accent de la grille : les fêtes n'ont que
    cette couleur à changer. Gamme croissante : pas de halo, halo léger, halo doré. */
 .pack-grid { --color-accent: #DDB95E; --color-border: rgba(221, 185, 94, .3); }
 .pack-card {
@@ -429,7 +429,7 @@ p { margin: 0 0 1em; }
   --fonce: color-mix(in srgb, var(--color-accent) 72%, #000);
   border: 2px solid; border-color: var(--clair) var(--color-accent) var(--fonce); padding: 27px;
 }
-.pack-card-neutre { --color-accent: #A9C48F; --color-border: rgba(169, 196, 143, .3); }
+.pack-card-neutre { --color-accent: #C0FF72; --color-border: rgba(192, 255, 114, .3); }
 .pack-card-silver { --color-accent: #B9BEC4; --color-border: rgba(185, 190, 196, .3); box-shadow: 0 0 26px rgba(185, 190, 196, .1); }
 .pack-card-highlight { box-shadow: 0 0 30px color-mix(in srgb, var(--color-accent) 16%, transparent); }
 .pack-card h3 { font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.5rem); margin-bottom: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
