@@ -10,7 +10,9 @@
   try { if (connus.indexOf(design) < 0) design = localStorage.getItem('test-design-choisi'); } catch (e) {}
   if (connus.indexOf(design) < 0) design = '1';
 
-  document.write(DESIGNS.map(function (d) { return '<link rel="stylesheet" data-design="' + d[0] + '" href="test/' + d[2] + '">'; }).join('') +
+  // même ?v= que style.css, pour ne jamais garder une ancienne feuille en cache
+  var v = (document.querySelector('link[href*="style.css"]').getAttribute('href').match(/\?.*/) || [''])[0];
+  document.write(DESIGNS.map(function (d) { return '<link rel="stylesheet" data-design="' + d[0] + '" href="test/' + d[2] + v + '">'; }).join('') +
     '<link rel="stylesheet" href="test/barre.css">');
   function maj() {
     document.querySelectorAll('link[data-design]').forEach(function (l) { l.media = l.dataset.design === design ? 'all' : 'not all'; });

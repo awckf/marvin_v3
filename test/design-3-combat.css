@@ -18,12 +18,13 @@
 /* Angles coupés */
 .btn, .primary-nav .nav-cta { border-radius: 0; clip-path: var(--coupe-s); font-weight: 800; }
 .btn:focus-visible, .primary-nav .nav-cta:focus-visible { outline: 2px solid var(--color-bg); outline-offset: -5px; }
-/* Au survol, le contour suit aussi les deux coins coupés (la coupe efface la bordure à ces endroits) */
+/* Couleur fixe et non currentColor : le texte change en fondu, les coins sembleraient manquer un instant.
+   Au survol, le contour suit aussi les deux coins coupés (la coupe efface la bordure à ces endroits) */
 .btn, .primary-nav .nav-cta { position: relative; }
-:is(.btn, .primary-nav .nav-cta):hover::after {
+.btn-accent:not(.pack-card .btn)::after, :is(.btn, .primary-nav .nav-cta):hover::after {
   content: ""; position: absolute; inset: -1px; pointer-events: none;
-  background: linear-gradient(135deg, currentColor 8.8px, transparent 9.3px) 0 0 / 14px 14px no-repeat,
-    linear-gradient(315deg, currentColor 8.8px, transparent 9.3px) 100% 100% / 14px 14px no-repeat;
+  background: linear-gradient(135deg, var(--color-accent) 8.8px, transparent 9.3px) 0 0 / 14px 14px no-repeat,
+    linear-gradient(315deg, var(--color-accent) 8.8px, transparent 9.3px) 100% 100% / 14px 14px no-repeat;
 }
 .btn-outline:not(.pack-card .btn), .btn-whatsapp { background: #2C3626; border-color: #2C3626; }
 .btn-outline:focus-visible, .btn-whatsapp:focus-visible { outline-color: var(--color-accent); }
