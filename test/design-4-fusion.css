@@ -174,7 +174,7 @@
 /* ---------- Tarifs et séances en groupe : version Combat (titres de section penchés conservés) ---------- */
 #tarifs :is(.pack-card, .price-card, .hexacoop-banner, .pack-duration, .table-tag) { border-radius: 0; }
 :is(#tarifs, #groupe) :is(h3, .btn), #tarifs-pro .rates strong { font-style: normal; }
-#groupe .group-card { max-width: none; background: #222B1C; }
+#groupe .group-card { max-width: none; background: #050604; }
 #tarifs-pro { background: var(--color-bg); }
 #tarifs-pro .rates { gap: 12px; border: 0; }
 #tarifs-pro .rates div { display: grid; align-content: space-between; gap: 6px; min-height: 190px; padding: 24px; border: 0; background: var(--color-bg-raised); clip-path: var(--coupe); }
