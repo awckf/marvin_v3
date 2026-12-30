@@ -92,7 +92,8 @@
   padding: 4px 13px; border-radius: 999px;
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.fete-cta:hover, .fete-cta:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.fete-cta:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+@media (hover: hover) and (pointer: fine) { .fete-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); } }
 /* reflet qui passe de temps en temps sur le bouton */
 .fete-cta::after {
   content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
@@ -107,8 +108,8 @@
   background: transparent; color: var(--color-text-muted);
   font-size: 1.2rem; line-height: 1; cursor: pointer;
 }
-.fete-bar-close:hover,
 .fete-bar-close:focus-visible { color: var(--color-text); background: rgba(255,255,255,.06); }
+@media (hover: hover) and (pointer: fine) { .fete-bar-close:hover { color: var(--color-text); background: rgba(255,255,255,.06); } }
 /* Ordinateur : bandeau un peu plus présent face à l'en-tête */
 @media not all and (max-width: 760px) {
   .fete-bar { font-size: .95rem; padding: 9px 48px 12px; }
@@ -220,9 +221,11 @@
    Même couleur que les boutons « Réserver » de l'en-tête et du hero ;
    l'or reste réservé au Pack Premium (gamme neutre → argent → or). */
 /* Survol des thèmes (fete-th) : fond sombre + texte et halo à la couleur du thème */
-.fete-th .price-discovery .btn-accent:hover {
-  color: var(--color-accent);
-  box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 35%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .fete-th .price-discovery .btn-accent:hover {
+    color: var(--color-accent);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
 }
 
 /* ----- Badge « Idée cadeau » sur la séance à l'unité (modes cadeau) ----- */
@@ -281,7 +284,7 @@
 .fete-th .pack-card-highlight .pack-duration,
 .fete-th .price-discovery .table-tag-accent,
 .fete-th .pack-grid .check,
-.fete-th .price-discovery .btn-accent:not(:hover) { color: var(--th-ink); }
+.fete-th .price-discovery .btn-accent { color: var(--th-ink); }
 .fete-th .xdeco-tag { color: var(--th-accent); }
 .fete-th .fete-badge-cadeau { background: var(--th-accent); color: var(--th-ink); }
 
@@ -310,7 +313,8 @@
 @media (max-width: 380px) { .fete-ruban { font-size: .76rem; padding: 5px 12px; } }
 /* Badge « Idée cadeau » cliquable (mène au formulaire, option cadeau cochée) */
 a.fete-badge-cadeau { text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
-a.fete-badge-cadeau:hover, a.fete-badge-cadeau:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+a.fete-badge-cadeau:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+@media (hover: hover) and (pointer: fine) { a.fete-badge-cadeau:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); } }
 /* Arrivée par le bouton du bandeau : halo sur la carte décorée */
 .fete-carte-flash { animation: fete-carte-flash 2.2s ease-out .35s; }
 @keyframes fete-carte-flash {
@@ -458,6 +462,7 @@ a.fete-badge-cadeau:hover, a.fete-badge-cadeau:focus-visible { transform: transl
 @media (max-width: 760px) { .fete-bar-repli .fete-bar-close::before { inset: -4px -12px 0; } }
 .fete-bar-repli .fete-bar-close .fete-tab-ico { display: inline-flex; }
 .fete-bar-repli .fete-bar-close .fete-tab-ico svg { width: 13px; height: 13px; }
-.fete-bar-repli .fete-bar-close:hover, .fete-bar-repli .fete-bar-close:focus-visible { background: var(--fete-bg); color: #fff; }
+.fete-bar-repli .fete-bar-close:focus-visible { background: var(--fete-bg); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .fete-bar-repli .fete-bar-close:hover { background: var(--fete-bg); color: #fff; } }
 .fete-bar-repli .fete-bar-close > svg { transform: rotate(180deg); width: 11px; height: 11px; }
 @media (prefers-reduced-motion: reduce) { .fete-bar-close svg { transition: none; } }
