@@ -943,7 +943,6 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   .cards-grid:not(:has(.card-image)) .card-body { grid-template-columns: 1fr 1.4fr; align-items: baseline; }
 }
 @media (min-width: 941px) {
-  .primary-nav > a.nav-pro { color: var(--color-accent); } /* menu : comme Combat */
   .page-hero-inner { min-height: min(760px, calc(100vh - 76px)); align-items: center; padding-top: 60px; padding-bottom: 60px; }
   .page-hero-text { margin: 0; max-width: 760px; }
   .page-hero .hero-title { max-width: 10.8em; } /* le titre s'arrête avant Marvin */
@@ -958,6 +957,14 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 /* ---------- Éléments Cardio ---------- */
 /* Le cardiogramme reste au haut de page et sur les étapes ; devant les titres, une simple barre penchée */
 .eyebrow::before { content: ""; display: inline-block; width: 4px; height: 15px; margin-right: 12px; vertical-align: -2px; background: currentColor; transform: skewX(-8deg); }
+/* Menu : « Pour les pros » en vert partout, même barre penchée devant les spécialités */
+.primary-nav > a.nav-pro { color: var(--color-accent); }
+.sub-menu a { position: relative; padding-left: 28px; }
+.sub-menu a::before { content: ""; position: absolute; left: 12px; top: 50%; width: 4px; height: 17px; margin-top: -8.5px; background: var(--color-accent); transform: skewX(-8deg); }
+@media (max-width: 940px) {
+  .sub-menu a { padding-left: 0; }
+  .sub-menu a::before { left: -14px; }
+}
 /* Typographie de Cardio */
 .page-hero .hero-title, .section h2 { font-style: italic; font-weight: 900; letter-spacing: -.02em; }
 .page-hero .hero-title { font-size: clamp(2rem, 4.7vw, 3.8rem); }
@@ -968,12 +975,15 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .section h3, .publics li { font-style: italic; font-weight: 800; }
 .btn, .primary-nav .nav-cta { font-weight: 800; }
 
-/* Tags : coins coupés comme les boutons, sans vert (réservé à ce qui se clique) */
+/* Tags : coins coupés comme les boutons, barre penchée des titres devant le texte */
 .badges { gap: 10px 12px; }
 .badges li { background: none; border: 0; padding: 8px 15px; font-size: .84rem; text-wrap: balance; }
 :is(.badges, .publics) li { position: relative; z-index: 0; font-style: normal; transform: none; }
 :is(.badges, .publics) li::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--color-bg-raised); clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
 @media (min-width: 941px) and (max-width: 1040px) { .badges { gap: 10px 8px; } .about-text .badges li { padding: 7px 8px 7px 12px; font-size: .77rem; } }
+.badges li, .about-text .badges li { padding-left: 28px; }
+.badges li::after { content: ""; position: absolute; left: 14px; top: 50%; width: 4px; height: 15px; margin-top: -7.5px; background: var(--color-accent); transform: skewX(-8deg); }
+@media (min-width: 941px) and (max-width: 1040px) { .about-text .badges li { padding-left: 21px; } .badges li::after { left: 9px; } }
 
 /* Angles coupés de Combat */
 .btn, .primary-nav .nav-cta { border-radius: 0; clip-path: var(--coupe-s); }
