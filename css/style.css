@@ -880,6 +880,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   --coupe: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
   --coupe-s: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
   --pouls: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none' fill='none' stroke='%23C0FF72' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 50H210l14-10 14 10h22l10 12 18-58 20 72 12-26h30l16-12 16 12H610l14-10 14 10h22l10 12 18-58 20 72 12-26h30l16-12 16 12H1010l14-10 14 10h22l10 12 18-58 20 72 12-26h80'/%3E%3C/svg%3E");
+  --battement: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20' fill='none' stroke='%23C0FF72' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M0 12h12l3 3 5-14 6 18 4-7h14'/%3E%3C/svg%3E");
 }
 .page-hero .hero-title, .section h2 {
   text-transform: uppercase; font-weight: 800; letter-spacing: -.01em; line-height: 1.06; text-wrap: balance;
@@ -964,8 +965,9 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 }
 
 /* ---------- Éléments Cardio ---------- */
-/* Le cardiogramme reste au haut de page et sur les étapes ; ici, la barre penchée des tags */
-.eyebrow::before { content: ""; display: inline-block; width: 4px; height: 15px; margin-right: 12px; vertical-align: -2px; background: currentColor; transform: skewX(-8deg); }
+/* Petit battement devant chaque titre de section, comme dans Cardio */
+.eyebrow::before { content: ""; display: inline-block; width: 44px; height: 20px; margin-right: 10px; vertical-align: -5px; background: var(--battement) center / contain no-repeat; }
+.section-light .eyebrow::before { filter: brightness(.35); }
 /* Typographie de Cardio */
 .page-hero .hero-title, .section h2 { font-style: italic; font-weight: 900; letter-spacing: -.02em; }
 .page-hero .hero-title { font-size: clamp(2rem, 4.7vw, 3.8rem); }
@@ -976,12 +978,11 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .section h3, .publics li, .rates strong { font-style: italic; font-weight: 800; }
 .btn, .primary-nav .nav-cta { font-weight: 800; }
 
-/* Tags : fond et barre verte penchés, texte droit (l'italique en plus faisait trop) */
+/* Tags : coins coupés comme les boutons, sans vert (réservé à ce qui se clique) */
 .badges { gap: 10px 12px; }
-.badges li { background: none; border: 0; padding: 7px 12px 7px 16px; font-size: .84rem; }
+.badges li { background: none; border: 0; padding: 8px 15px; font-size: .84rem; text-wrap: balance; }
 :is(.badges, .publics) li { position: relative; z-index: 0; font-style: normal; transform: none; }
-:is(.badges, .publics) li::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--color-bg-raised); transform: skewX(-8deg); }
-.badges li::before { border-left: 4px solid var(--color-accent); }
+:is(.badges, .publics) li::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--color-bg-raised); clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
 @media (min-width: 941px) and (max-width: 1040px) { .badges { gap: 10px 8px; } .about-text .badges li { padding: 7px 8px 7px 12px; font-size: .77rem; } }
 
 /* Angles coupés de Combat */
@@ -1017,7 +1018,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .page-hero::after {
   content: ""; position: absolute; z-index: 1; inset: auto 0 18px; height: 64px; pointer-events: none;
   background: var(--pouls) left center / 1200px 100% repeat-x;
-  animation: trace 2.4s ease-out both;
+  animation: trace 5s linear both;
 }
 @keyframes trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @media (prefers-reduced-motion: reduce) { .page-hero::after { animation: none; } }
