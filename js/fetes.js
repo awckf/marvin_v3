@@ -14,12 +14,12 @@
 
   // Chaque thème : bandeau (icône, titre, message long/court, bouton, compte à rebours)
   // + décorations [cible, dessin, option]. Cibles : 'premium', 'autres', 'tous', 'pack1..3'.
-  // cadeau : true = badge « Idée cadeau » sur le bilan de départ + option cadeau dans le formulaire
+  // cadeau : true = badge « Idée cadeau » sur le bilan sportif + option cadeau dans le formulaire
   //          (ruban : texte affiché sur le haut du formulaire)
   // palette : variante de couleurs (Noël : 'rouge' | 'sapin' | 'nuit' ; Black Friday : 'neon' | 'or' | 'rouge' ;
   //           fête des mères : 'rose' | 'lilas' | 'corail' ; fête des pères : 'marine' | 'cognac' | 'ardoise' ;
   //           Saint-Valentin : 'carmin' | 'framboise' | 'champagne')
-  // harmonise : true = le bilan de départ et les packs prennent les couleurs de l'ambiance
+  // harmonise : true = le bilan sportif et les packs prennent les couleurs de l'ambiance
   // trait : style du trait sous le bandeau — 'rayures' | 'lumineux' | 'festons' | 'couture' | 'fanions'
   // compte : 'MM-JJ' = jour J du compte à rebours (sinon la date de fin de FETE, si réglée).
   // promo : [{ carte: titre de la carte, prix: nouveau prix net, plein: nouveau tarif plein, mois: nouveau total mensuel, tag: étiquette sous le prix, ico: petit dessin (SVG.houx…) }]
@@ -398,7 +398,7 @@
     draw();
     if ('ResizeObserver' in window) new ResizeObserver(draw).observe(card);
   }
-  // Modes « cadeau » : badge sur le bilan de départ + option dans le formulaire de contact
+  // Modes « cadeau » : badge sur le bilan sportif + option dans le formulaire de contact
   var CADEAU = 'Offrir une séance (carte cadeau)';
   // Ligne d'étiquettes sous le prix d'une carte (créée au besoin) : réduction, idée cadeau…
   function etiquettes(carte) {
@@ -413,7 +413,7 @@
 
   function cadeau() {
     // Badge « Idée cadeau » sur la carte « À la séance » : une vraie séance à offrir
-    // (le bilan de départ est gratuit, moins parlant comme cadeau)
+    // (le bilan sportif est gratuit, moins parlant comme cadeau)
     var cartes = document.querySelectorAll('.pack-card'), carte = null;
     for (var i = 0; i < cartes.length; i++) {
       var h = cartes[i].querySelector('h3');
@@ -453,7 +453,7 @@
       form.classList.remove('fete-form-flash'); void form.offsetWidth; form.classList.add('fete-form-flash');
     });
 
-    // Bouton du bandeau : mène au début des tarifs (bilan de départ en haut, cartes décorées dessous),
+    // Bouton du bandeau : mène au début des tarifs (bilan sportif en haut, cartes décorées dessous),
     // juste sous le bandeau et l'en-tête ; halo sur la carte qui porte le prix de la fête
     var cta = document.querySelector('.fete-cta');
     var cible = document.querySelector('.price-discovery') || carte;
