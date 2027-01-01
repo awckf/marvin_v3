@@ -305,7 +305,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   box-shadow: 0 0 30px rgba(192,255,114,.12), var(--shadow);
 }
 /* Bilan sportif : photo coupée en oblique (comme l'accueil) et texte ; photo au-dessus sur téléphone */
-.price-discovery { margin: 24px 0 40px; padding: 0; transform: none; }
+.price-discovery { margin: 0 0 32px; padding: 0; transform: none; }
 .price-discovery-photo { margin: 0; height: 190px; background: var(--color-accent); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%); }
 .price-discovery-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 44px), 0 calc(100% - 4px)); }
 .price-discovery-texte { padding: 16px 24px 28px; }
@@ -324,7 +324,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   .price-discovery .price-desc { max-width: 46ch; }
   .price-discovery-action { flex-flow: row wrap; gap: 12px 18px; }
 }
-.prix-note { max-width: 860px; margin: 24px auto 0; text-align: center; font-size: .88rem; line-height: 1.55; color: var(--color-text-muted); }
+.pack-grid + .hexacoop-banner { margin-top: 32px; }
 .avis-note { text-align: center; margin-top: 20px; margin-bottom: 0; font-size: .82rem; color: var(--color-ink-soft); }
 
 .hexacoop-banner {
