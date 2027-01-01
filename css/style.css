@@ -324,8 +324,8 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   .price-discovery .price-desc { max-width: 46ch; }
   .price-discovery-action { flex-flow: row wrap; gap: 12px 18px; }
 }
-.prix-note { margin: 20px 0 0; text-align: center; font-size: .92rem; color: var(--color-text-muted); }
-.prix-note strong { color: var(--color-text); }
+.prix-note { max-width: 860px; margin: 24px auto 0; text-align: center; font-size: .88rem; line-height: 1.55; color: var(--color-text-muted); }
+.avis-note { text-align: center; margin-top: 20px; margin-bottom: 0; font-size: .82rem; color: var(--color-ink-soft); }
 
 .hexacoop-banner {
   position: relative;
@@ -346,9 +346,8 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   padding-bottom: 14px;
   border-bottom: 1px solid var(--color-border);
 }
-.hexacoop-percent { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.hexacoop-percent strong { font-size: 2.3rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
-.hexacoop-percent span { font-size: .9rem; color: var(--color-text-muted); font-weight: 600; }
+/* plus petit que les prix des cartes : l'avantage fiscal ne doit pas passer devant le plein tarif */
+.hexacoop-titre { margin: 0; font-size: 1.25rem; line-height: 1.3; }
 .hexacoop-badge-group { display: flex; align-items: center; gap: 12px; }
 .hexacoop-logo {
   width: 52px;
@@ -358,6 +357,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 }
 .table-tag.table-tag-accent { margin-left: 0; }
 .hexacoop-desc { margin: 0 0 16px; color: var(--color-text-muted); font-size: .92rem; }
+.hexacoop-exemple { margin: 0 0 18px; padding: 10px 14px; border-left: 3px solid var(--color-accent); background: rgba(192, 255, 114, .07); font-size: .92rem; color: var(--color-text); }
 .hexacoop-desc a { color: var(--color-accent); font-weight: 600; }
 @media (hover: hover) and (pointer: fine) { .hexacoop-desc a:hover { text-decoration: underline; } }
 .hexacoop-desc strong { color: var(--color-text); }
@@ -441,12 +441,12 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   border: 2px solid; border-color: var(--clair) var(--color-accent) var(--fonce); padding: 27px;
 }
 .pack-card-neutre { --color-accent: #C0FF72; --color-border: rgba(192, 255, 114, .3); }
-.pack-card-silver { --color-accent: #B9BEC4; --color-border: rgba(185, 190, 196, .3); box-shadow: 0 0 26px rgba(185, 190, 196, .1); }
+.pack-card-silver { --color-accent: #D5DADF; --color-border: rgba(213, 218, 223, .3); box-shadow: 0 0 26px rgba(213, 218, 223, .1); }
 .pack-card-highlight { box-shadow: 0 0 30px color-mix(in srgb, var(--color-accent) 16%, transparent); }
 .pack-card h3 { font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.5rem); margin-bottom: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .pack-card h3 .pack-name-accent { color: var(--color-accent); font-weight: 800; }
 .pack-card .pack-name-accent,
-.pack-card .pack-price strong.reduced:not(.fete-prix-promo) {
+.pack-card .pack-price strong.reduced {
   background: linear-gradient(180deg, var(--clair) 0%, var(--color-accent) 50%, var(--fonce) 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
@@ -482,14 +482,22 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .group-rates small { color: var(--color-text-muted); }
 @media (min-width: 701px) { .group-card { grid-template-columns: 1fr 1.1fr; gap: 32px 48px; } }
 .pack-sub { font-size: .82rem; color: var(--color-text-muted); margin-bottom: 18px; }
-.pack-price { margin: 0; white-space: nowrap; }
-.pack-price strong.reduced { font-size: 2.2rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
-.pack-unit { font-size: .78rem; color: var(--color-text-muted); margin-left: 4px; white-space: nowrap; }
-.pack-caption { display: block; font-size: .92rem; color: var(--color-text); margin-top: 8px; }
-.pack-caption strong { color: var(--color-accent); font-weight: 800; }
-.tarif-plein { display: block; margin-top: 4px; font-size: .92rem; font-weight: 700; color: var(--color-text); }
+/* Affichage des prix (arrêté du 17 mars 2015) : plein tarif TTC de la séance en grand, avantage fiscal
+   détaché et plus petit, toujours plus petit que lui (ici 62 %), sans couleur d'accent. */
+.pack-price { margin: 0; }
+.pack-price strong.reduced { font-size: 2.25rem; font-weight: 900; color: var(--color-accent); line-height: 1; white-space: nowrap; }
+.pack-unit { font-size: .92rem; font-weight: 700; color: var(--color-text); white-space: nowrap; }
+.pack-price small, .pack-fiscal small { display: block; margin-top: 4px; font-size: .84rem; line-height: 1.4; font-weight: 400; color: var(--color-text-muted); }
+/* encadré à la teinte de la carte : attire l'œil sans agrandir le net */
+.pack-fiscal {
+  margin: 14px 0 0; padding: 10px 12px;
+  background: color-mix(in srgb, var(--color-accent) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+.pack-fiscal small { margin-top: 2px; }
+.pack-fiscal .pack-unit { font-size: .84rem; font-weight: 400; color: var(--color-text-muted); }
+.pack-fiscal strong { white-space: nowrap; font-size: 1.4rem; line-height: 1.3; font-weight: 700; color: var(--color-text); }
 .insecable { white-space: nowrap; }
-.tarif-plein::first-letter { text-transform: uppercase; }
 .pack-divider { height: 1px; background: var(--color-border); margin: 16px 0; }
 .pack-line { font-size: .88rem; color: var(--color-text-muted); margin: 0; }
 .pack-line strong { color: var(--color-text); font-weight: 800; }

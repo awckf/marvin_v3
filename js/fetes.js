@@ -22,8 +22,6 @@
   // harmonise : true = le bilan sportif et les packs prennent les couleurs de l'ambiance
   // trait : style du trait sous le bandeau — 'rayures' | 'lumineux' | 'festons' | 'couture' | 'fanions'
   // compte : 'MM-JJ' = jour J du compte à rebours (sinon la date de fin de FETE, si réglée).
-  // promo : [{ carte: titre de la carte, prix: nouveau prix net, plein: nouveau tarif plein, mois: nouveau total mensuel, tag: étiquette sous le prix, ico: petit dessin (SVG.houx…) }]
-  //         → l'ancien prix est barré ; l'offre s'arrête avec le mode (date jusquau).
   var THEMES = {
     'noel': {
       cadeau: true, ruban: 'Offrez une séance pour Noël',
@@ -35,10 +33,7 @@
       // tour de carte : 'frame' (guirlande lumineuse), 'sapin' + 'cadre' ou 'coins' (branches), 'mix' (les deux)
       // la carte de l'offre (À la séance) brille : guirlande + sapin léger ; les packs restent calmes : sapin léger
       // (autres variantes à comparer : ?deco=guirlande, sapin, coins, mix, coins-flocons, crescendo-flocons…)
-      deco: [['pack1', 'mix'], ['pack2', 'sapin', 'cadre'], ['pack3', 'sapin', 'cadre'], ['premium', 'hat']],
-      // prix exceptionnel : ancien prix barré (net Hexa-coop), nouveau prix, tarif plein correspondant
-      promo: [{ carte: 'À la séance', prix: '35€', plein: '70€' },
-              { carte: 'Pack Essentiel', prix: '32,50€', plein: '65€', mois: '130€/mois', tag: 'Bonnes résolutions' }]
+      deco: [['pack1', 'mix'], ['pack2', 'sapin', 'cadre'], ['pack3', 'sapin', 'cadre'], ['premium', 'hat']]
     },
     'black-friday': {
       trait: 'rayures', palette: 'neon', harmonise: true,
@@ -400,7 +395,7 @@
   }
   // Modes « cadeau » : badge sur le bilan sportif + option dans le formulaire de contact
   var CADEAU = 'Offrir une séance (carte cadeau)';
-  // Ligne d'étiquettes sous le prix d'une carte (créée au besoin) : réduction, idée cadeau…
+  // Ligne d'étiquettes sous le prix d'une carte (créée au besoin) : idée cadeau…
   function etiquettes(carte) {
     var l = carte.querySelector('.fete-etiquettes');
     if (!l) {
@@ -473,35 +468,6 @@
     }
   }
 
-  // Prix exceptionnel de la fête sur une carte : ancien prix barré + nouveau prix
-  function promos() {
-    var cartes = document.querySelectorAll('.pack-card');
-    theme.promo.forEach(function (o) {
-      for (var i = 0; i < cartes.length; i++) {
-        var h = cartes[i].querySelector('h3');
-        if (!h || h.textContent.trim().indexOf(o.carte) !== 0) continue;
-        var prix = cartes[i].querySelector('.pack-price strong.reduced');
-        if (!prix) return;
-        var avant = prix.textContent.trim();
-        prix.insertAdjacentHTML('beforebegin',
-          '<del class="fete-prix-barre"><span class="fete-sr">au lieu de </span>' + avant + '</del>');
-        prix.textContent = o.prix;
-        prix.classList.add('fete-prix-promo');
-        // pas de texte « offre » : la réduction se lit par la couleur et le petit dessin du thème
-        if (o.ico && SVG[o.ico]) prix.insertAdjacentHTML('beforeend', '<span class="fete-prix-ico" aria-hidden="true">' + SVG[o.ico] + '</span>');
-        var note = cartes[i].querySelector('.tarif-plein');
-        if (note && o.plein) note.textContent = note.textContent.replace(/tarif plein (\d+€)/, 'tarif plein ' + o.plein + ' au lieu de $1');
-        // étiquette propre à l'offre (ex. « Bonnes résolutions »), distincte du badge « Idée cadeau »
-        if (o.tag) etiquettes(cartes[i]).insertAdjacentHTML('beforeend',
-          '<span class="fete-tag-promo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 6.9H22l-6 4.6 2.3 7.1L12 16.3 5.7 20.6 8 13.5 2 8.9h7.6z"/></svg>' + o.tag + '</span>');
-        // total mensuel des packs (« soit 150€/mois ») : ancien total barré + nouveau
-        var mois = cartes[i].querySelector('.pack-caption > strong');
-        if (mois && o.mois) mois.innerHTML = '<del class="fete-mois-barre"><span class="fete-sr">au lieu de </span>' + mois.textContent + '</del> ' + o.mois;
-        return;
-      }
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     var premium = document.querySelector('.pack-card-highlight');
     var autres = document.querySelectorAll('.pack-card:not(.pack-card-highlight)');
@@ -509,7 +475,6 @@
     var cibles = { premium: premium ? [premium] : [], autres: autres, tous: tous,
       pack1: tous[0] ? [tous[0]] : [], pack2: tous[1] ? [tous[1]] : [], pack3: tous[2] ? [tous[2]] : [] };
     if (theme.cadeau) cadeau();
-    if (theme.promo) promos();
     // aperçu : ?deco=guirlande | sapin | coins remplace le décor de tour de carte
     // aperçu : ?deco=<variante> remplace le décor de tour de carte (le bonnet et le reste sont gardés)
     // mix : [cible, 'mix', branches 'cadre'|'coins', guirlande 'ampoules'|'flocons', tour 'full'|'top'|'top-right']
