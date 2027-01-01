@@ -333,7 +333,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   background: var(--color-bg-alt);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius);
-  padding: 24px 28px;
+  padding: 18px 28px;
   margin: 0 0 32px;
   box-shadow: 0 0 30px rgba(192,255,114,.1);
 }
@@ -343,8 +343,8 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 14px;
-  padding-bottom: 14px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--color-border);
 }
 /* plus petit que les prix des cartes : l'avantage fiscal ne doit pas passer devant le plein tarif */
@@ -357,14 +357,14 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   box-shadow: 0 0 16px rgba(192,255,114,.2);
 }
 .table-tag.table-tag-accent { margin-left: 0; }
-.hexacoop-desc { margin: 0 0 16px; color: var(--color-text-muted); font-size: .92rem; }
-.hexacoop-exemple { margin: 0 0 18px; padding: 10px 14px; border-left: 3px solid var(--color-accent); background: rgba(192, 255, 114, .07); font-size: .92rem; color: var(--color-text); }
+.hexacoop-desc { margin: 0 0 8px; color: var(--color-text-muted); font-size: .92rem; }
+.hexacoop-exemple { margin: 10px 0 12px; padding: 7px 14px; border-left: 3px solid var(--color-accent); background: rgba(192, 255, 114, .07); font-size: .92rem; color: var(--color-text); }
 .hexacoop-desc a { color: var(--color-accent); font-weight: 600; }
 @media (hover: hover) and (pointer: fine) { .hexacoop-desc a:hover { text-decoration: underline; } }
 .hexacoop-desc strong { color: var(--color-text); }
 
 .hexacoop-steps-title {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: .78rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -439,7 +439,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .pack-card {
   --clair: color-mix(in srgb, var(--color-accent) 45%, #fff);
   --fonce: color-mix(in srgb, var(--color-accent) 72%, #000);
-  border: 2px solid; border-color: var(--clair) var(--color-accent) var(--fonce); padding: 27px;
+  border: 2px solid; border-color: var(--clair) var(--color-accent) var(--fonce); padding: 22px 27px;
 }
 .pack-card-neutre { --color-accent: #C0FF72; --color-border: rgba(192, 255, 114, .3); }
 .pack-card-silver { --color-accent: #D5DADF; --color-border: rgba(213, 218, 223, .3); box-shadow: 0 0 26px rgba(213, 218, 223, .1); }
@@ -482,7 +482,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .group-rates strong { font-size: 1.6rem; font-weight: 800; line-height: 1.2; color: var(--color-accent); }
 .group-rates small { color: var(--color-text-muted); }
 @media (min-width: 701px) { .group-card { grid-template-columns: 1fr 1.1fr; gap: 32px 48px; } }
-.pack-sub { font-size: .82rem; color: var(--color-text-muted); margin-bottom: 18px; }
+.pack-sub { font-size: .82rem; color: var(--color-text-muted); margin-bottom: 14px; }
 /* Affichage des prix (arrêté du 17 mars 2015) : plein tarif TTC de la séance en grand, avantage fiscal
    détaché et plus petit, toujours plus petit que lui (ici 62 %), sans couleur d'accent. */
 .pack-price { margin: 0; }
@@ -491,7 +491,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .pack-price small, .pack-fiscal small { display: block; margin-top: 4px; font-size: .84rem; line-height: 1.4; font-weight: 400; color: var(--color-text-muted); }
 /* encadré à la teinte de la carte : attire l'œil sans agrandir le net */
 .pack-fiscal {
-  margin: 14px 0 0; padding: 10px 12px;
+  margin: 12px 0 0; padding: 8px 12px;
   background: color-mix(in srgb, var(--color-accent) 9%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
@@ -499,10 +499,11 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .pack-fiscal .pack-unit { font-size: .84rem; font-weight: 400; color: var(--color-text-muted); }
 .pack-fiscal strong { white-space: nowrap; font-size: 1.4rem; line-height: 1.3; font-weight: 700; color: var(--color-text); }
 #credit-impot { scroll-margin-top: 100px; }
-.pack-lien { display: inline-block; margin-top: 2px; padding: 5px 8px; font-size: .84rem; font-weight: 700; color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.pack-lien { display: inline-block; padding: 3px 8px; font-size: .84rem; font-weight: 700; color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
 .insecable { white-space: nowrap; }
-.pack-divider { height: 1px; background: var(--color-border); margin: 16px 0; }
+.pack-divider { height: 1px; background: var(--color-border); margin: 14px 0; }
 .pack-line { font-size: .88rem; color: var(--color-text-muted); margin: 0; }
+.pack-accroche { margin-top: 12px; }
 .pack-line strong { color: var(--color-text); font-weight: 800; }
 .pack-line .dim { color: var(--color-text-muted); }
 .pack-line.pack-feature { color: var(--color-text); font-weight: 700; display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 8px; }
@@ -520,13 +521,13 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   flex-shrink: 0;
 }
 .pack-card .btn { margin-top: 20px; }
-/* Cartes alignées entre elles : en-tête, trait, phrase, trait, avantages, bouton sur les mêmes lignes */
+/* Cartes alignées entre elles : en-tête, phrase, trait, avantages, bouton sur les mêmes lignes */
 .pack-head { display: flex; flex-direction: column; }
 .pack-features { display: flex; flex-direction: column; gap: 6px; }
 .pack-card .btn { margin-top: auto; }
-.pack-card > .pack-features { margin-bottom: 20px; }
+.pack-card > .pack-features { margin-bottom: 16px; }
 @supports (grid-template-rows: subgrid) {
-  .pack-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .pack-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
   .pack-card .btn { align-self: end; margin-top: 0; }
 }
 
@@ -860,9 +861,9 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
   .testimonials-track { grid-auto-columns: 86%; gap: 14px; margin-inline: -24px; padding-inline: 24px; scroll-padding: 0 24px; }
   .testimonials-track .testimonial-card { padding: 24px 22px 20px; }
   .hexacoop-headline { flex-direction: column; align-items: flex-start; }
-  .hexacoop-banner { padding: 20px 18px; }
+  .hexacoop-banner { padding: 18px; }
   .hexacoop-headline { gap: 10px; }
-  .hexacoop-steps { grid-template-columns: 1fr; gap: 10px; }
+  .hexacoop-steps { grid-template-columns: 1fr; gap: 8px; }
   .contact-form { padding: 22px 18px; }
 }
 
