@@ -457,10 +457,11 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 }
 .pack-card .pack-duration,
 .pack-card .btn {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 70%, #fff) 0%, var(--color-accent) 60%, color-mix(in srgb, var(--color-accent) 86%, #000) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 75%, #fff), var(--color-accent));
   color: var(--color-bg);
 }
 .pack-card .btn { border-color: transparent; background-origin: border-box; }
+@media (max-width: 940px) { .pack-card .pack-duration, .pack-card .btn { background: var(--color-accent); } } /* couleur unie, comme les prix */
 @media (hover: hover) and (pointer: fine) { .pack-card .btn:hover { background: var(--color-bg-raised); color: var(--color-accent); border-color: var(--color-accent); } }
 /* un dégradé change d'un coup : le texte aussi, sinon il reste noir sur noir un instant */
 .pack-card .btn { transition: transform .15s ease, box-shadow .15s ease; }
