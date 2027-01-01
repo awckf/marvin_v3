@@ -446,7 +446,7 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 .pack-card h3 { font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.5rem); margin-bottom: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .pack-card h3 .pack-name-accent { color: var(--color-accent); font-weight: 800; }
 .pack-card .pack-name-accent,
-.pack-card .pack-fiscal strong {
+.pack-card .pack-price strong.reduced {
   background: linear-gradient(180deg, var(--clair) 0%, var(--color-accent) 50%, var(--fonce) 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
@@ -483,16 +483,16 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 @media (min-width: 701px) { .group-card { grid-template-columns: 1fr 1.1fr; gap: 32px 48px; } }
 .pack-sub { font-size: .82rem; color: var(--color-text-muted); margin-bottom: 18px; }
 /* Affichage des prix (arrêté du 17 mars 2015) : plein tarif TTC de la séance en grand, avantage fiscal
-   détaché et plus petit, toujours plus petit que lui (ici 62 %). */
+   détaché et plus petit, toujours plus petit que lui (ici 62 %), sans couleur d'accent. */
 .pack-price { margin: 0; }
-.pack-price strong.reduced { font-size: 2.25rem; font-weight: 900; color: var(--color-text); line-height: 1; white-space: nowrap; }
+.pack-price strong.reduced { font-size: 2.25rem; font-weight: 900; color: var(--color-accent); line-height: 1; white-space: nowrap; }
 .pack-unit { font-size: .92rem; font-weight: 700; color: var(--color-text); white-space: nowrap; }
 .pack-price small, .pack-fiscal small { display: block; margin-top: 4px; font-size: .84rem; line-height: 1.4; font-weight: 400; color: var(--color-text-muted); }
-/* variante 2 : sans encadré, la teinte de la carte est sur le net, le plein tarif est blanc */
+/* variante 2 : comme la variante 1, sans l'encadré */
 .pack-fiscal { margin: 14px 0 0; }
 .pack-fiscal small { margin-top: 2px; }
 .pack-fiscal .pack-unit { font-size: .84rem; font-weight: 400; color: var(--color-text-muted); }
-.pack-fiscal strong { white-space: nowrap; font-size: 1.4rem; line-height: 1.3; font-weight: 800; color: var(--color-accent); }
+.pack-fiscal strong { white-space: nowrap; font-size: 1.4rem; line-height: 1.3; font-weight: 700; color: var(--color-text); }
 .insecable { white-space: nowrap; }
 .pack-divider { height: 1px; background: var(--color-border); margin: 16px 0; }
 .pack-line { font-size: .88rem; color: var(--color-text-muted); margin: 0; }
