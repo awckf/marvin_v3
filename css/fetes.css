@@ -224,7 +224,6 @@
 @media (hover: hover) and (pointer: fine) {
   .fete-th .price-discovery .btn-accent:hover {
     color: var(--color-accent);
-    box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 35%, transparent);
   }
 }
 

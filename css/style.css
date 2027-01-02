@@ -100,14 +100,13 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
 @media not all and (hover: hover) and (pointer: fine) {
   :is(.btn, .primary-nav .nav-cta, .rating-badge, .footer-icons a, .testimonials-arrow):active { filter: brightness(.82); }
 }
-/* Survol commun à tous les boutons (pleins ou en contour) : fond sombre,
-   texte, bordure et halo à la couleur du bouton (--color-accent de la carte ou du site) */
+/* Survol commun à tous les boutons (pleins ou en contour) : fond sombre, texte et bordure
+   à la couleur du bouton (--color-accent de la carte ou du site). Halo : voir « Angles coupés » */
 @media (hover: hover) and (pointer: fine) {
   .btn-accent:hover, .btn-outline:hover, .btn-whatsapp:hover {
     background: var(--color-bg-raised);
     color: var(--color-accent);
     border-color: var(--color-accent);
-    box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 35%, transparent);
   }
 }
 .btn-outline { background: transparent; border-color: var(--color-accent); color: var(--color-text); }
@@ -1022,10 +1021,26 @@ a, button, summary { -webkit-tap-highlight-color: rgba(192, 255, 114, .18); }
     linear-gradient(315deg, var(--color-accent) 8.8px, transparent 9.3px) 100% 100% / 14px 14px no-repeat;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.btn, .primary-nav .nav-cta):hover::after {
+  .primary-nav .nav-cta:hover::after {
     content: ""; position: absolute; inset: -1px; pointer-events: none;
     background: linear-gradient(135deg, var(--color-accent) 8.8px, transparent 9.3px) 0 0 / 14px 14px no-repeat,
       linear-gradient(315deg, var(--color-accent) 8.8px, transparent 9.3px) 100% 100% / 14px 14px no-repeat;
+  }
+  /* Halo au survol : la coupe du bouton l'effacerait. Elle passe donc sur deux calques, contour (::before)
+     et fond (::after), et l'ombre suit les coins coupés. « .pack-card .btn » : pour passer devant le survol des offres.
+     Pas de fondu de couleur : le fond change d'un coup, le texte aussi. En-tête sans halo, exprès. */
+  :is(.btn, .pack-card .btn):hover {
+    clip-path: none; isolation: isolate; background: none; border-color: transparent;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--color-accent) 25%, transparent));
+    transition: transform .15s ease, filter .15s ease;
+  }
+  :is(.btn, .pack-card .btn):hover::before, :is(.btn, .pack-card .btn):hover::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+  }
+  :is(.btn, .pack-card .btn):hover::before { inset: -1px; background: var(--color-accent); clip-path: var(--coupe-s); }
+  :is(.btn, .pack-card .btn):hover::after {
+    inset: 0; background: var(--color-bg-raised);
+    clip-path: polygon(10.4px 0, 100% 0, 100% calc(100% - 10.4px), calc(100% - 10.4px) 100%, 0 100%, 0 10.4px);
   }
 }
 .btn-outline:where(:not(.pack-card .btn)), .btn-whatsapp { background: #2C3626; border-color: #2C3626; }
